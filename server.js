@@ -8,6 +8,10 @@ const crypto = require('crypto');
 const nodemailer = require('nodemailer');
 
 const app = express();
+app.use(express.static(__dirname));
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'private-data');
 const PRODUCT_ZIP = process.env.PRODUCT_ZIP || path.join(DATA_DIR, 'astro-prime-windows.zip');
